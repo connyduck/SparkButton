@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "at.connyduck.sparkbutton.sample"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "at.connyduck.sparkbutton.sample"
         minSdk = 23
-        targetSdk = 36
+        targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     lint {
