@@ -1,13 +1,13 @@
 [versions]
 agp = "9.5.3"
 androidxActivityCompose = "1.13.0"
-androidxAppcompat = "1.7.1"
-androidxCompose = "1.10.2"
-androidxCore = "1.17.0"
-composeBom = "2026.01.01"
-dokka = "2.1.0"
+androidxAppcompat = "1.8.0"
+androidxCompose = "1.13.1"
+androidxCore = "1.19.1"
+composeBom = "2026.12.00"
+dokka = "2.3.0"
 kotlin = "2.5.0"
-ktlint = "14.0.1"
+ktlint = "14.2.0"
 publishPlugin = "2.0.0"
 
 [plugins]

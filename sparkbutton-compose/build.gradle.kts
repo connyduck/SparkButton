@@ -12,10 +12,11 @@ plugins {
 android {
     namespace = "at.connyduck.sparkbutton.compose"
 
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
-        minSdk = 19
+        minSdk = 24
     }
     buildTypes {
         release {
