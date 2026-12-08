@@ -43,7 +43,8 @@ android {
     }
 }
 
-val javadocJar by tasks.registering(Jar::class) {
+val javadocJar = tasks.register<Jar>("javadocJar") {
+    description = "Package Javadoc jar"
     dependsOn(tasks.dokkaGenerate)
     archiveClassifier.set("javadoc")
     from(tasks.dokkaGeneratePublicationHtml.flatMap { it.outputDirectory })
@@ -55,7 +56,7 @@ afterEvaluate {
             create<MavenPublication>("maven") {
                 groupId = "at.connyduck.sparkbutton"
                 artifactId = "sparkbutton-compose"
-                version = "1.0.0-beta1"
+                version = "2.0.0"
 
                 from(components.findByName("release"))
                 artifact(javadocJar.get())
