@@ -74,7 +74,7 @@ public data class SparkButtonState internal constructor(
  */
 @Composable
 public fun SparkButton(
-    onClick: () -> Unit?,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     animateOnClick: Boolean = true,
     enabled: Boolean = true,
