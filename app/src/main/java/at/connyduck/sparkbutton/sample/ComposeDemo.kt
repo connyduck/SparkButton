@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.connyduck.sparkbutton.compose.SparkButton
 import at.connyduck.sparkbutton.compose.rememberSparkButtonState
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 
 @Composable
@@ -68,7 +69,7 @@ fun ComposeDemo() {
             }
 
             LaunchedEffect(Unit) {
-                delay(3000)
+                delay(3.seconds)
                 checked = true
                 sparkButtonState.animate()
             }

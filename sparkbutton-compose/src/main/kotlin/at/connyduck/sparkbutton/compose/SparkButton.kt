@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -61,15 +62,14 @@ public data class SparkButtonState internal constructor(
  * A Button that shows an icon and plays a sparkly animation when clicked.
  * @param onClick Callback invoked when this SparkButton is clicked.
  * @param modifier Optional Modifier for this button.
- * @param enabled Whether or not this SparkButton will handle input events and appear
- * enabled for semantics purposes.
+ * @param enabled Whether this SparkButton will handle input events and appear enabled for semantics purposes.
  * @param state The state of this button. Can be used to trigger the animation without click.
  * @param contentSize The size of the content the animation should be based on. Defaults to the SparkButton's size when not set.
  * Useful to scale the animation, e.g. when there is additional padding around the content.
  * @param primaryColor The primary color of the sparkles, defaults to #FFC107
  * @param secondaryColor The secondary color of the sparkles, defaults to #FF5722
  * @param animationSpeed Set to a number between 0 and 1 to slow the animation down or to over 1 to speed it up.
- * Defaults to 1 which equals a 1 second animation.
+ * Defaults to 1 which equals a 1-second animation.
  * @param content The content (icon) to be drawn inside the SparkButton.
  */
 @Composable
@@ -204,14 +204,10 @@ public fun SparkButton(
         interactionSource.interactions.collect {
             when (it) {
                 is PressInteraction.Press ->
-                    launch {
+                    this@LaunchedEffect.launch(Dispatchers.Main.immediate) {
                         contentScale.animateTo(
                             targetValue = 0.8f,
-                            animationSpec =
-                            tween(
-                                durationMillis = 150,
-                                easing = LinearEasing
-                            )
+                            animationSpec = tween(durationMillis = 150, easing = LinearEasing)
                         )
                     }
                 is PressInteraction.Cancel -> contentScale.snapTo(1.0f)
