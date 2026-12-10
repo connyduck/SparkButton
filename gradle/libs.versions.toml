@@ -7,7 +7,7 @@ androidxCore = "1.19.1"
 composeBom = "2026.12.00"
 dokka = "2.3.0"
 kotlin = "2.5.0"
-ktlint = "15.0.0"
+ktlint = "15.0.1"
 publishPlugin = "2.0.0"
 
 [plugins]
