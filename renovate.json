@@ -6,9 +6,9 @@
     "packageRules": [
         {
             "groupName": "Kotlin",
-            "matchPackagePatterns": [
-                "^org.jetbrains.kotlin",
-                "^androidx.compose.compiler"
+            "matchPackageNames": [
+                "/^org.jetbrains.kotlin/",
+                "/^androidx.compose.compiler/"
             ]
         }
     ]
